@@ -44,23 +44,24 @@ class CurrentSiteSeederTest extends TestCase
         $home = app(HomepageSettings::class)->refresh();
         $this->assertCount(3, $home->audience_groups);
         $this->assertContains($service->id, $home->audience_groups[0]['service_ids']);
-        $this->assertSame('media/homepage/v1/service-private.webp', Media::findOrFail($home->audience_groups[0]['media_id'])->path);
+        $this->assertSame('service-private.webp', Media::findOrFail($home->audience_groups[0]['media_id'])->path);
         $this->assertGreaterThan(100, $home->audience_groups[0]['media_id']);
         $this->assertSame(7, Menu::where('location', 'header')->first()->items()->count());
         $this->assertSame('0354865688', app(WebsiteSettings::class)->refresh()->hotline);
         $this->get('/')->assertOk()->assertSee('tel:0354865688', false)->assertSee('https://zalo.me/0354865688', false);
-        $this->assertCount(17, Storage::disk('public')->allFiles('media'));
+        $this->assertCount(17, Storage::disk('public')->allFiles());
+        $this->assertSame([], Storage::disk('public')->directories());
 
         $counts = [Media::count(), Service::count(), Post::count(), HeroSlide::count()];
         $home->audience_groups[0]['title'] = 'Nội dung khác bản chốt';
         $home->save();
         HeroSlide::first()->update(['title' => 'Hero đã chỉnh']);
-        Storage::disk('public')->delete('media/homepage/v1/hero-vinfast.webp');
+        Storage::disk('public')->delete('hero-vinfast.webp');
         $this->seed(CurrentSiteSeeder::class);
         $this->assertSame($counts, [Media::count(), Service::count(), Post::count(), HeroSlide::count()]);
         $this->assertSame('Chuyến đi riêng', $home->refresh()->audience_groups[0]['title']);
         $this->assertSame('Mỗi hành trình, một sự đồng hành.', HeroSlide::active()->first()->title);
-        Storage::disk('public')->assertExists('media/homepage/v1/hero-vinfast.webp');
+        Storage::disk('public')->assertExists('hero-vinfast.webp');
         $this->assertSame(1, ContactRequest::count());
     }
 
@@ -80,7 +81,7 @@ class CurrentSiteSeederTest extends TestCase
     public function test_a_conflicting_content_url_rolls_back_database_changes(): void
     {
         Storage::fake('public');
-        Storage::disk('public')->put('media/homepage/v1/hero-vinfast.webp', 'Existing image');
+        Storage::disk('public')->put('hero-vinfast.webp', 'Existing image');
         Post::create(['title' => 'Bài đang sở hữu URL', 'slug' => 'bao-xe-di-tinh', 'status' => 'published']);
         $beforeMedia = Media::count();
         try {
@@ -92,21 +93,21 @@ class CurrentSiteSeederTest extends TestCase
         $this->assertSame(0, Service::count());
         $this->assertSame($beforeMedia, Media::count());
         $this->assertSame('Bài đang sở hữu URL', Post::first()->title);
-        $this->assertSame(hash('sha256', 'Existing image'), hash('sha256', Storage::disk('public')->get('media/homepage/v1/hero-vinfast.webp')));
-        $this->assertCount(1, Storage::disk('public')->allFiles('media'));
+        $this->assertSame(hash('sha256', 'Existing image'), hash('sha256', Storage::disk('public')->get('hero-vinfast.webp')));
+        $this->assertCount(1, Storage::disk('public')->allFiles());
     }
 
     public function test_a_media_write_failure_restores_files_and_database(): void
     {
         $disk = Storage::fake('public');
-        $disk->put('media/homepage/v1/hero-vinfast.webp', 'Existing hero');
+        $disk->put('hero-vinfast.webp', 'Existing hero');
         $settings = app(WebsiteSettings::class);
         $settings->hotline = '0912345678';
         $settings->save();
         $adapter = \Mockery::mock($disk)->makePartial();
         $failed = false;
         $adapter->shouldReceive('put')->andReturnUsing(function ($path, $contents) use ($disk, &$failed) {
-            if (! $failed && $path === 'media/homepage/v1/service-private.webp') {
+            if (! $failed && $path === 'service-private.webp') {
                 $failed = true;
 
                 return false;
@@ -121,8 +122,8 @@ class CurrentSiteSeederTest extends TestCase
         } catch (\RuntimeException $exception) {
             $this->assertStringContainsString('Không thể ghi ảnh', $exception->getMessage());
         }
-        $this->assertSame('Existing hero', $disk->get('media/homepage/v1/hero-vinfast.webp'));
-        $this->assertCount(1, $disk->allFiles('media'));
+        $this->assertSame('Existing hero', $disk->get('hero-vinfast.webp'));
+        $this->assertCount(1, $disk->allFiles());
         $this->assertSame(0, Service::count());
         $this->assertSame(1, Media::count());
         $this->assertSame('0912345678', $settings->refresh()->hotline);

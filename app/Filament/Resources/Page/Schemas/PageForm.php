@@ -3,11 +3,10 @@
 namespace App\Filament\Resources\Page\Schemas;
 
 use App\Filament\Forms\SeoFields;
-use App\Filament\RichEditor\ScopedAttachCuratorMediaPlugin;
+use App\Filament\Forms\Components\ContentEditor;
 use App\Models\Page;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -60,11 +59,8 @@ final class PageForm
                             ->acceptedFileTypes(['image/*'])
                             ->helperText('Không bắt buộc. Để trống thì trang không hiển thị ảnh banner.')
                             ->columnSpanFull(),
-                        RichEditor::make('content')
+                        ContentEditor::make('content')
                             ->label('Nội dung')
-                            ->plugins([ScopedAttachCuratorMediaPlugin::make()])
-                            ->enableToolbarButtons(['attachCuratorMedia'])
-                            ->disableToolbarButtons(['attachFiles'])
                             ->visible($custom)
                             ->columnSpanFull(),
                     ])->columns(2),

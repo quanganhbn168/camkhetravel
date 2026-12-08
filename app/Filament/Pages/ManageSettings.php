@@ -3,8 +3,8 @@
 namespace App\Filament\Pages;
 
 use App\Filament\Concerns\PreservesUnchangedSettings;
+use App\Filament\Forms\Components\ContentEditor;
 use App\Filament\Forms\Components\GalleryPicker;
-use App\Filament\RichEditor\ScopedAttachCuratorMediaPlugin;
 use App\Models\Menu;
 use App\Models\Service;
 use App\Support\Homepage\HomepageContent;
@@ -19,7 +19,6 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -716,11 +715,8 @@ class ManageSettings extends Page
                         ->label('Tiêu đề khối câu chuyện')
                         ->maxLength(255)
                         ->columnSpanFull(),
-                    RichEditor::make('story')
+                    ContentEditor::make('story')
                         ->label('Nội dung câu chuyện')
-                        ->plugins([ScopedAttachCuratorMediaPlugin::make()])
-                        ->enableToolbarButtons(['attachCuratorMedia'])
-                        ->disableToolbarButtons(['attachFiles'])
                         ->columnSpanFull(),
                 ])
                 ->columns(1),
@@ -733,11 +729,8 @@ class ManageSettings extends Page
                         ->columnSpanFull(),
                     Textarea::make('mission')->label('Sứ mệnh')->rows(4),
                     Textarea::make('vision')->label('Tầm nhìn')->rows(4),
-                    RichEditor::make('core_values')
+                    ContentEditor::make('core_values')
                         ->label('Giá trị cốt lõi')
-                        ->plugins([ScopedAttachCuratorMediaPlugin::make()])
-                        ->enableToolbarButtons(['attachCuratorMedia'])
-                        ->disableToolbarButtons(['attachFiles'])
                         ->columnSpanFull(),
                 ])
                 ->columns(2),

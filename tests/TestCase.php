@@ -20,6 +20,9 @@ abstract class TestCase extends BaseTestCase
             return;
         }
 
+        // MediaSeeder ghi ảnh mẫu ra đĩa: dùng ổ giả để test không đổ file vào storage thật.
+        \Illuminate\Support\Facades\Storage::fake('public');
+
         $this->seed([
             MediaSeeder::class,
             WebsiteSettingsSeeder::class,

@@ -3,13 +3,12 @@
 namespace App\Filament\Resources\Services\Schemas;
 
 use App\Filament\Forms\SeoFields;
-use App\Filament\RichEditor\ScopedAttachCuratorMediaPlugin;
+use App\Filament\Forms\Components\ContentEditor;
 use App\Models\Service;
 use App\Support\Seo\ContentSeoFallbacks;
 use App\Support\Services\ServiceIcons;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -317,18 +316,8 @@ final class ServiceForm
                     ->helperText('Đoạn mở đầu phần giới thiệu; cũng dùng cho thẻ dịch vụ và meta description khi để trống SEO.')
                     ->rows(3)
                     ->columnSpanFull(),
-                RichEditor::make('body')
+                ContentEditor::make('body')
                     ->label('Nội dung chi tiết')
-                    ->plugins([ScopedAttachCuratorMediaPlugin::make()])
-                    ->toolbarButtons([
-                        ['bold', 'italic', 'underline', 'strike', 'link'],
-                        ['attachCuratorMedia', 'h2', 'h3'],
-                        ['alignStart', 'alignCenter', 'alignEnd'],
-                        ['blockquote', 'codeBlock', 'bulletList', 'orderedList'],
-                        ['table'],
-                        ['undo', 'redo'],
-                    ])
-                    ->resizableImages()
                     ->columnSpanFull(),
             ])
             ->columns(2)

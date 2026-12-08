@@ -202,6 +202,48 @@
   border: 1px solid var(--bs-border-color);
 }
 
+/* Định dạng từ trình soạn thảo admin (Filament RichEditor): màu chữ, lưới cột, khối thu gọn. */
+:is(.article-prose, .resource-content) {
+  .color[data-color] {
+    color: var(--color);
+  }
+  .grid-layout {
+    display: grid;
+    grid-template-columns: var(--cols);
+    gap: 1.5rem;
+    margin-block: 1.5rem;
+  }
+  .grid-layout-col {
+    grid-column: var(--col-span);
+    min-width: 0;
+  }
+  details {
+    margin-block: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+  }
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  hr {
+    margin-block: 2rem;
+  }
+  table p {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :is(.article-prose, .resource-content) .grid-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.article-prose, .resource-content) .grid-layout-col {
+    grid-column: auto;
+  }
+}
+
 .faq__list {
   display: grid;
   gap: 1rem;

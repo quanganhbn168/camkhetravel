@@ -5,9 +5,11 @@
     "scripts": {
         "build": "vite build",
         "test:brand": "node --test tests/Frontend/brand.test.mjs",
+        "test:e2e": "playwright test",
         "dev": "vite"
     },
     "devDependencies": {
+        "@playwright/test": "^1.65.2",
         "@tailwindcss/vite": "^4.0.0",
         "concurrently": "^9.0.1",
         "laravel-vite-plugin": "^1.2.0",

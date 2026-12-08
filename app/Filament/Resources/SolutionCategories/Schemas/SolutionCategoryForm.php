@@ -2,10 +2,9 @@
 
 namespace App\Filament\Resources\SolutionCategories\Schemas;
 
-use App\Filament\RichEditor\ScopedAttachCuratorMediaPlugin;
+use App\Filament\Forms\Components\ContentEditor;
 use App\Models\SolutionCategory;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -25,10 +24,7 @@ final class SolutionCategoryForm
                     TextInput::make('slug')->label('Đường dẫn')->maxLength(255)
                         ->formatStateUsing(fn (?string $state, ?SolutionCategory $record) => $state ?: $record?->slug),
                     Textarea::make('description')->label('Mô tả ngắn')->rows(3),
-                    RichEditor::make('body')->label('Nội dung danh mục')
-                        ->plugins([ScopedAttachCuratorMediaPlugin::make()])
-                        ->toolbarButtons([['bold', 'italic', 'underline', 'link'], ['attachCuratorMedia', 'h2', 'h3'], ['bulletList', 'orderedList', 'blockquote'], ['undo', 'redo']])
-                        ->resizableImages(),
+                    ContentEditor::make('body')->label('Nội dung danh mục'),
                 ]),
                 Section::make('SEO')->schema([
                     TextInput::make('seo_title')->label('Tiêu đề SEO')->maxLength(255),

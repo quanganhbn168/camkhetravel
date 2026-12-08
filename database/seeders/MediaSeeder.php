@@ -17,11 +17,11 @@ final class MediaSeeder extends Seeder
             throw new \RuntimeException('Thiếu ảnh mặc định public/images/no-image.svg.');
         }
 
-        $path = 'media/site/no-image.svg';
+        $path = 'no-image.svg';
         $disk->put($path, file_get_contents($source));
 
         Media::query()->updateOrCreate(['disk' => 'public', 'path' => $path], [
-            'directory' => 'media/site', 'visibility' => 'public', 'name' => 'no-image',
+            'directory' => null, 'visibility' => 'public', 'name' => 'no-image',
             'width' => 960, 'height' => 600, 'size' => filesize($source) ?: 0,
             'type' => 'image/svg+xml', 'ext' => 'svg',
             'alt' => 'Ảnh mặc định CamKheTravel', 'title' => 'Ảnh mặc định CamKheTravel',
@@ -31,7 +31,7 @@ final class MediaSeeder extends Seeder
     public static function id(string $name): ?int
     {
         return $name === 'no-image'
-            ? Media::query()->where('disk', 'public')->where('path', 'media/site/no-image.svg')->value('id')
+            ? Media::query()->where('disk', 'public')->where('path', 'no-image.svg')->value('id')
             : null;
     }
 }

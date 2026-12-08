@@ -12,6 +12,12 @@ final class HomepageContent
 {
     public const TYPES = ['trip' => 'Chuyến đi riêng', 'partner' => 'Hợp tác đối tác', 'wedding' => 'Xe cưới'];
 
+    /** Ảnh minh hoạ đi kèm thiết kế trang chủ: có bản thu nhỏ "-768" và được ghi chú là ảnh minh hoạ. */
+    private const DESIGN_ASSETS = [
+        'hero-vinfast', 'service-private', 'service-partner', 'service-wedding',
+        'fleet-vf8', 'fleet-vf9', 'fleet-minibus', 'journey-background',
+    ];
+
     public function prepare(HomepageSettings $settings, Collection $services): array
     {
         $ids = collect($settings->audience_groups)->pluck('media_id')
@@ -50,13 +56,15 @@ final class HomepageContent
         $isImage = $media && str_starts_with((string) $media->type, 'image/');
         $url = $isImage ? MediaUrl::versioned($media) : null;
         $small = null;
-        if ($isImage && $media->disk === 'public' && $media->directory === 'media/homepage/v1') {
+        // Nhận theo tên file để đúng cả trước và sau khi chạy media:flatten.
+        $isDesignAsset = $isImage && $media->disk === 'public' && in_array(basename((string) $media->path, '.webp'), self::DESIGN_ASSETS, true);
+        if ($isDesignAsset) {
             $path = preg_replace('/\.webp$/', '-768.webp', $media->path);
             if ($path !== $media->path && Storage::disk('public')->exists($path)) {
                 $small = Storage::disk('public')->url($path).'?v='.($media->updated_at?->timestamp ?? $media->id);
             }
         }
-        return ['url' => $url ?: asset('images/no-image.svg'), 'small_url' => $small, 'alt' => $isImage ? $media->alt : '', 'illustrative' => $isImage && $media->directory === 'media/homepage/v1'];
+        return ['url' => $url ?: asset('images/no-image.svg'), 'small_url' => $small, 'alt' => $isImage ? $media->alt : '', 'illustrative' => $isDesignAsset];
     }
 
     private function lines(string $text): Collection

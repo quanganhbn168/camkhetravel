@@ -3,11 +3,10 @@
 namespace App\Filament\Resources\Posts\Schemas;
 
 use App\Filament\Forms\SeoFields;
-use App\Filament\RichEditor\ScopedAttachCuratorMediaPlugin;
+use App\Filament\Forms\Components\ContentEditor;
 use App\Models\Post;
 use App\Support\Seo\ContentSeoFallbacks;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -59,11 +58,8 @@ final class PostForm
                                     }
                                 })
                                 ->columnSpanFull(),
-                            RichEditor::make('body')
+                            ContentEditor::make('body')
                                 ->label('Nội dung')
-                                ->plugins([ScopedAttachCuratorMediaPlugin::make()])
-                                ->enableToolbarButtons(['attachCuratorMedia'])
-                                ->disableToolbarButtons(['attachFiles'])
                                 ->columnSpanFull(),
                         ])
                         ->columns(2),

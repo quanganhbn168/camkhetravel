@@ -25,15 +25,14 @@ final class InstallHomepageDesign
         $images = [];
         // Fixed, versioned assets: import once, never replace a user's media record.
         foreach ($manifest as $asset) {
-            $filename = $asset['name'].'.webp';
-            $path = 'media/homepage/v1/'.$filename;
-            foreach ([$filename, $asset['name'].'-768.webp'] as $file) {
-                if (! Storage::disk('public')->exists('media/homepage/v1/'.$file)) {
-                    Storage::disk('public')->put('media/homepage/v1/'.$file, file_get_contents(public_path('images/homepage-redesign/v1/'.$file)));
+            $path = $asset['name'].'.webp';
+            foreach ([$path, $asset['name'].'-768.webp'] as $file) {
+                if (! Storage::disk('public')->exists($file)) {
+                    Storage::disk('public')->put($file, file_get_contents(public_path('images/homepage-redesign/v1/'.$file)));
                 }
             }
             $images[$asset['name']] = Media::firstOrCreate(['disk' => 'public', 'path' => $path], [
-                'directory' => 'media/homepage/v1', 'visibility' => 'public', 'name' => $asset['name'],
+                'directory' => null, 'visibility' => 'public', 'name' => $asset['name'],
                 'width' => 1536, 'height' => 1024, 'size' => Storage::disk('public')->size($path),
                 'type' => 'image/webp', 'ext' => 'webp', 'alt' => $asset['alt'], 'title' => $asset['label'],
                 'description' => 'Ảnh minh họa tạo bằng AI cho thiết kế trang chủ. Không phải ảnh xác nhận đội xe hoặc khách hàng thực tế.',
@@ -113,6 +112,6 @@ final class InstallHomepageDesign
 
     private function isPlaceholder(?int $id): bool
     {
-        return ! $id || Media::whereKey($id)->where('path', 'media/site/no-image.svg')->exists();
+        return ! $id || Media::whereKey($id)->where('path', 'no-image.svg')->exists();
     }
 }

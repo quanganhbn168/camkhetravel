@@ -107,7 +107,11 @@ final class RestoreCurrentSite
                 }
 
                 foreach (self::SETTINGS as $class) {
-                    $settings = new $class($this->resolve($snapshot['settings'][$class::group()]));
+                    $values = $this->resolve($snapshot['settings'][$class::group()]);
+                    if ($class === WebsiteSettings::class) {
+                        $values += $this->trackingScripts();
+                    }
+                    $settings = new $class($values);
                     $settings->settingsConfig()->resetDefaultValueLoadedProperties();
                     $settings->save();
                 }
@@ -132,6 +136,16 @@ final class RestoreCurrentSite
                 app($class)->refresh();
             }
         }
+    }
+
+    /** Mã theo dõi là cấu hình riêng của từng máy chủ, không nằm trong bản chốt: giữ giá trị đang có. */
+    private function trackingScripts(): array
+    {
+        $keys = ['head_top_scripts', 'head_scripts', 'body_scripts', 'body_end_scripts'];
+        $current = DB::table('settings')->where('group', 'website')->whereIn('name', $keys)->pluck('payload', 'name')
+            ->map(fn (string $payload): string => (string) json_decode($payload))->all();
+
+        return $current + array_fill_keys($keys, '');
     }
 
     private function resolve(array $values): array
@@ -167,12 +181,12 @@ final class RestoreCurrentSite
 
     private function mediaFiles(array $media): array
     {
-        $files = ['media/site/no-image.svg' => public_path('images/no-image.svg')];
+        $files = ['no-image.svg' => public_path('images/no-image.svg')];
         $manifest = json_decode(file_get_contents(public_path('images/homepage-redesign/v1/manifest.json')), true, flags: JSON_THROW_ON_ERROR);
         foreach ($manifest as $asset) {
             foreach (['.webp', '-768.webp'] as $suffix) {
                 $filename = $asset['name'].$suffix;
-                $files['media/homepage/v1/'.$filename] = public_path('images/homepage-redesign/v1/'.$filename);
+                $files[$filename] = public_path('images/homepage-redesign/v1/'.$filename);
             }
         }
         foreach ($media as $image) {

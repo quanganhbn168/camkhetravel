@@ -8,7 +8,7 @@ class MediaUrl
 {
     public static function resolve(?Media $media): ?string
     {
-        if ($media?->disk === 'public' && $media->path === 'media/site/no-image.svg') {
+        if ($media?->disk === 'public' && $media->path === 'no-image.svg') {
             return asset('images/no-image.svg');
         }
 

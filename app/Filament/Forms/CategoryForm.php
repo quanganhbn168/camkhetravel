@@ -2,11 +2,10 @@
 
 namespace App\Filament\Forms;
 
-use App\Filament\RichEditor\ScopedAttachCuratorMediaPlugin;
+use App\Filament\Forms\Components\ContentEditor;
 use App\Models\ServiceCategory;
 use App\Support\Categories\CategoryTree;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -33,15 +32,7 @@ final class CategoryForm
                     TextInput::make('slug')->label('Đường dẫn (slug)')->maxLength(255)
                         ->formatStateUsing(fn (?string $state, ?Model $record) => $state ?: $record?->slug),
                     Textarea::make('description')->label('Mô tả')->rows(3),
-                    RichEditor::make('body')->label('Nội dung')
-                        ->plugins([ScopedAttachCuratorMediaPlugin::make()])
-                        ->toolbarButtons([
-                            ['bold', 'italic', 'underline', 'strike', 'link'],
-                            ['attachCuratorMedia', 'h2', 'h3'],
-                            ['alignStart', 'alignCenter', 'alignEnd'],
-                            ['blockquote', 'codeBlock', 'bulletList', 'orderedList'],
-                            ['table'], ['undo', 'redo'],
-                        ])->resizableImages(),
+                    ContentEditor::make('body')->label('Nội dung'),
                 ])->columns(1),
                 Section::make('SEO')->schema(collect(SeoFields::make('name', 'description'))
                     ->map(fn ($field) => $field->helperText(null))->all())->columns(1),

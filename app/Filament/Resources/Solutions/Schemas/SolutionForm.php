@@ -2,11 +2,10 @@
 
 namespace App\Filament\Resources\Solutions\Schemas;
 
-use App\Filament\RichEditor\ScopedAttachCuratorMediaPlugin;
+use App\Filament\Forms\Components\ContentEditor;
 use App\Models\Solution;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -31,8 +30,7 @@ final class SolutionForm
                     TextInput::make('slug')->label('Đường dẫn')->maxLength(255)
                         ->formatStateUsing(fn (?string $state, ?Solution $record) => $state ?: $record?->slug),
                     Textarea::make('excerpt')->label('Mô tả ngắn')->rows(3),
-                    RichEditor::make('body')->label('Nội dung')->plugins([ScopedAttachCuratorMediaPlugin::make()])
-                        ->toolbarButtons([['bold', 'italic', 'underline', 'link'], ['attachCuratorMedia', 'h2', 'h3'], ['bulletList', 'orderedList', 'blockquote'], ['undo', 'redo']])->resizableImages(),
+                    ContentEditor::make('body')->label('Nội dung'),
                     Repeater::make('highlights')->label('Hạng mục nổi bật')
                         ->simple(TextInput::make('item')->required()->maxLength(255))
                         ->defaultItems(0)->addActionLabel('Thêm hạng mục'),

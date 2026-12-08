@@ -7,9 +7,9 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "awcodes/filament-curator": "^5.3",
+        "awcodes/filament-curator": "^5.6",
         "bezhansalleh/filament-shield": "^4.3",
-        "filament/filament": "^5.7",
+        "filament/filament": "^5.12",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
         "spatie/laravel-permission": "^8.3",

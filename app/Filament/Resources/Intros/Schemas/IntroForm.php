@@ -3,11 +3,10 @@
 namespace App\Filament\Resources\Intros\Schemas;
 
 use App\Filament\Forms\SeoFields;
-use App\Filament\RichEditor\ScopedAttachCuratorMediaPlugin;
+use App\Filament\Forms\Components\ContentEditor;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Hidden;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -65,12 +64,9 @@ class IntroForm
                                 ->acceptedFileTypes(['image/*'])
                                 ->columnSpanFull(),
 
-                            RichEditor::make('content')
+                            ContentEditor::make('content')
                                 ->label('Nội dung')
-                                ->plugins([ScopedAttachCuratorMediaPlugin::make()])
-                                ->enableToolbarButtons(['attachCuratorMedia'])
-                                ->disableToolbarButtons(['attachFiles'])
-                                ->columnSpanFull(),    // full toolbar mặc định — không cần chỉ định
+                                ->columnSpanFull(),
                         ])
                         ->columns(2),
 

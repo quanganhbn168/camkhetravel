@@ -33,6 +33,10 @@ final class WebsiteSettingsSeeder extends Seeder
             'footer_menu_id' => null,
             'footer_background_media_id' => null,
             'google_maps_embed_url' => null,
+            'head_top_scripts' => '',
+            'head_scripts' => '',
+            'body_scripts' => '',
+            'body_end_scripts' => '',
             'phones' => [['label' => 'Hotline', 'number' => '0354865688', 'is_primary' => true]],
             'branches' => [],
         ]);
