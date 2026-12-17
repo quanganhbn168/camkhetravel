@@ -15,7 +15,7 @@ final class PartnersTable
     {
         return $table
             ->columns([
-                CuratorColumn::make('curatorMedia')->label('Logo')->square(),
+                CuratorColumn::make('curatorMedia')->label('Logo')->imageSize(48),
                 TextColumn::make('name')->label('Tên đối tác')->placeholder('—')->searchable()->sortable(),
                 TextColumn::make('website_url')->label('Website')->toggleable()->limit(36),
                 ToggleColumn::make('is_active')->label('Hiển thị'),

@@ -15,7 +15,7 @@ final class TestimonialsTable
     {
         return $table
             ->columns([
-                CuratorColumn::make('curatorMedia')->label('Ảnh')->square(),
+                CuratorColumn::make('curatorMedia')->label('Ảnh')->imageSize(48),
                 TextColumn::make('client_name')->copyable()->copyMessage('Đã sao chép')->label('Khách hàng')->searchable()->sortable(),
                 TextColumn::make('company_name')->copyable()->copyMessage('Đã sao chép')->label('Doanh nghiệp')->toggleable(),
                 TextColumn::make('rating')

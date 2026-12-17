@@ -99,6 +99,7 @@ class PostController extends Controller
             'curatorMedia',
             'slugs',
             'tags' => fn ($query) => $query->where('is_active', true),
+            'faqs' => fn ($query) => $query->active(),
             'approvedComments' => fn ($query) => $query->latest('approved_at')->latest('id'),
         ]);
         $post->setAttribute('image_url', MediaUrl::resolve($post->curatorMedia));

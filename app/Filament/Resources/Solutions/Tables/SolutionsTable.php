@@ -20,7 +20,7 @@ final class SolutionsTable
         return $table
             ->modifyQueryUsing(fn ($query) => $query->with(['category', 'curatorMedia', 'slugs']))
             ->columns([
-                CuratorColumn::make('curatorMedia')->label('Ảnh')->square(),
+                CuratorColumn::make('curatorMedia')->label('Ảnh')->imageSize(48),
                 TextColumn::make('title')->label('Giải pháp')->copyable()->copyMessage('Đã sao chép')->searchable()->sortable()->wrap(),
                 TextColumn::make('category.name')->label('Danh mục')->searchable()->sortable()
                     ->description(fn (Solution $record): ?string => $record->category?->is_active ? null : 'Danh mục đang ẩn'),

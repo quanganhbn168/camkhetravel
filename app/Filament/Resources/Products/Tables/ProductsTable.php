@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Tables;
 
+use App\Filament\Tables\Columns\PublishedToggle;
 use Awcodes\Curator\Components\Tables\CuratorColumn;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -16,11 +17,11 @@ final class ProductsTable
     {
         return $table
             ->columns([
-                CuratorColumn::make('curatorMedia')->label('Ảnh')->square(),
+                CuratorColumn::make('curatorMedia')->label('Ảnh')->imageSize(48),
                 TextColumn::make('title')->copyable()->copyMessage('Đã sao chép')->label('Sản phẩm')->searchable()->sortable()->wrap(),
                 TextColumn::make('category.name')->copyable()->copyMessage('Đã sao chép')->label('Danh mục')->badge()->toggleable(),
                 TextColumn::make('sku')->label('Mã')->toggleable(),
-                TextColumn::make('status')->label('Trạng thái')->badge(),
+                PublishedToggle::make(),
                 ToggleColumn::make('is_featured')->label('Nổi bật'),
             ])
             ->filters([

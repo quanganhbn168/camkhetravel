@@ -193,7 +193,7 @@ class FrontendSeoBuilder
                     ...$this->serviceAreaProperty($service),
                     ...$this->serviceRatingProperties($service),
                 ],
-                $this->serviceFaqSchema($service, $canonical),
+                $this->faqSchema($service, $canonical),
                 $this->breadcrumb([
                     ['name' => 'Trang chủ', 'url' => route('home')],
                     ['name' => 'Dịch vụ', 'url' => route('services.index')],
@@ -252,9 +252,9 @@ class FrontendSeoBuilder
     }
 
     /** @return array<string, mixed>|null */
-    private function serviceFaqSchema(Service $service, string $canonical): ?array
+    private function faqSchema(Post|Product|Service $record, string $canonical): ?array
     {
-        $questions = $service->faqs
+        $questions = $record->faqs
             ->filter(fn ($faq): bool => filled($faq->question) && filled($faq->answer))
             ->map(fn ($faq): array => [
                 '@type' => 'Question',
@@ -302,6 +302,7 @@ class FrontendSeoBuilder
             ],
             schema: [
                 $blogPosting,
+                $this->faqSchema($post, $canonical),
                 $this->breadcrumb([
                     ['name' => 'Trang chủ', 'url' => route('home')],
                     ['name' => 'Tin tức', 'url' => route('posts.index')],
@@ -332,6 +333,7 @@ class FrontendSeoBuilder
                     ...$this->imageProperty($product->image_url),
                     'brand' => $this->publisherNode(logo: false),
                 ],
+                $this->faqSchema($product, $canonical),
                 $this->breadcrumb([
                     ['name' => 'Trang chủ', 'url' => route('home')],
                     ['name' => 'Sản phẩm', 'url' => route('products.index')],

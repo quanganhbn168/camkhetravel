@@ -18,7 +18,7 @@ final class SolutionCategoriesTable
         return $table
             ->modifyQueryUsing(fn ($query) => $query->with('curatorMedia')->withCount('solutions'))
             ->columns([
-                CuratorColumn::make('curatorMedia')->label('Ảnh')->square(),
+                CuratorColumn::make('curatorMedia')->label('Ảnh')->imageSize(48),
                 TextColumn::make('name')->label('Danh mục')->searchable()->sortable()->wrap(),
                 TextColumn::make('solutions_count')->label('Số giải pháp')->sortable(),
                 ToggleColumn::make('is_active')->label('Công khai')

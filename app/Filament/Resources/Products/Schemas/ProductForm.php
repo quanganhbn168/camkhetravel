@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use App\Filament\Forms\FaqSection;
 use App\Filament\Forms\SeoFields;
 use App\Filament\Forms\Components\ContentEditor;
 use App\Models\Product;
@@ -74,6 +75,7 @@ final class ProductForm
                                 ->columnSpanFull(),
                         ])
                         ->columns(2),
+                    FaqSection::make(description: 'Câu hỏi riêng của sản phẩm này, hiện ở cuối trang sản phẩm. Kéo để đổi thứ tự.'),
                     Section::make('SEO')
 
                         ->schema(SeoFields::make())

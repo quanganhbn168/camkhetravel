@@ -15,7 +15,7 @@ final class HeroSlidesTable
     {
         return $table
             ->columns([
-                CuratorColumn::make('curatorMedia')->label('Ảnh')->square(),
+                CuratorColumn::make('curatorMedia')->label('Ảnh')->imageSize(48),
                 TextColumn::make('title')->copyable()->copyMessage('Đã sao chép')->label('Nội dung')->searchable()->wrap(),
                 ToggleColumn::make('is_active')->label('Hiển thị'),
                 TextColumn::make('updated_at')->label('Cập nhật')->dateTime('d/m/Y H:i')->sortable(),

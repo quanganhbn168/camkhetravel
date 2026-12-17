@@ -17,7 +17,7 @@ class IntrosTable
         return $table
             ->columns([
                 TextColumn::make('sort_order')->label('STT')->numeric()->sortable()->width(60),
-                CuratorColumn::make('curatorMedia')->label('Ảnh')->circular(),
+                CuratorColumn::make('curatorMedia')->label('Ảnh')->imageSize(48),
                 TextColumn::make('kind')->label('Loại')->formatStateUsing(fn (string $state): string => $state === 'block' ? 'Khối giới thiệu / USP' : 'Bài giới thiệu')->badge(),
                 TextColumn::make('icon')->label('Icon class')->limit(30)->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('title')->copyable()->copyMessage('Đã sao chép')->label('Tiêu đề')->searchable()->sortable()->limit(50),

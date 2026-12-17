@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Services\Schemas;
 
+use App\Filament\Forms\FaqSection;
 use App\Filament\Forms\SeoFields;
 use App\Filament\Forms\Components\ContentEditor;
 use App\Models\Service;
@@ -283,27 +284,10 @@ final class ServiceForm
     /** FAQ của riêng dịch vụ này: lưu vào bảng câu hỏi (gắn với dịch vụ), hiện cạnh phần Quy trình và vào schema FAQPage. */
     private static function faqSection(): Section
     {
-        return Section::make('10. Câu hỏi thường gặp')
-            ->description('Câu hỏi riêng của dịch vụ này, hiện cạnh phần Quy trình đặt xe. Kéo để đổi thứ tự.')
-            ->schema([
-                Repeater::make('faqs')
-                    ->relationship()
-                    ->label('Câu hỏi')
-                    ->defaultItems(0)
-                    ->orderColumn('sort_order')
-                    ->schema([
-                        TextInput::make('question')->label('Câu hỏi')->required()->maxLength(500)->columnSpanFull(),
-                        Textarea::make('answer')->label('Trả lời')->required()->rows(3)->columnSpanFull(),
-                        Toggle::make('is_active')->label('Hiển thị')->default(true),
-                    ])
-                    ->mutateRelationshipDataBeforeCreateUsing(fn (array $data): array => $data + ['group' => 'detail'])
-                    ->addActionLabel('Thêm câu hỏi')
-                    ->reorderable()
-                    ->collapsible()
-                    ->itemLabel(fn (array $state): ?string => $state['question'] ?? 'Câu hỏi mới')
-                    ->columnSpanFull(),
-            ])
-            ->collapsible();
+        return FaqSection::make(
+            '10. Câu hỏi thường gặp',
+            'Câu hỏi riêng của dịch vụ này, hiện cạnh phần Quy trình đặt xe. Kéo để đổi thứ tự.',
+        );
     }
 
     private static function contentSection(): Section

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Posts\Schemas;
 
+use App\Filament\Forms\FaqSection;
 use App\Filament\Forms\SeoFields;
 use App\Filament\Forms\Components\ContentEditor;
 use App\Models\Post;
@@ -63,6 +64,7 @@ final class PostForm
                                 ->columnSpanFull(),
                         ])
                         ->columns(2),
+                    FaqSection::make(description: 'Câu hỏi riêng của bài viết này, hiện ngay dưới nội dung bài. Kéo để đổi thứ tự.'),
                     Section::make('SEO')
 
                         ->schema([

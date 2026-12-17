@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Posts\Tables;
 
+use App\Filament\Tables\Columns\PublishedToggle;
 use Awcodes\Curator\Components\Tables\CuratorColumn;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -16,10 +17,10 @@ final class PostsTable
     {
         return $table
             ->columns([
-                CuratorColumn::make('curatorMedia')->label('Ảnh')->square(),
+                CuratorColumn::make('curatorMedia')->label('Ảnh')->imageSize(48),
                 TextColumn::make('title')->copyable()->copyMessage('Đã sao chép')->label('Tiêu đề')->searchable()->sortable()->wrap(),
                 TextColumn::make('category.name')->copyable()->copyMessage('Đã sao chép')->label('Chuyên mục')->badge()->toggleable(),
-                TextColumn::make('status')->label('Trạng thái')->badge(),
+                PublishedToggle::make(),
                 ToggleColumn::make('is_featured')->label('Nổi bật'),
                 TextColumn::make('created_at')->label('Ngày tạo')->dateTime('d/m/Y H:i')->sortable(),
                 TextColumn::make('published_at')->label('Xuất bản')->dateTime('d/m/Y')->sortable()->toggleable(isToggledHiddenByDefault: true),

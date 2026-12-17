@@ -57,6 +57,19 @@
                         @endif
                         <x-content-toc :toc="$tableOfContents" title="Mục lục bài viết" id="post-toc" class="my-4" />
                         <div class="article-prose post-prose mt-4">{!! $post->body_html !!}</div>
+                        @if ($post->faqs->isNotEmpty())
+                            <section class="faq mt-5" id="cau-hoi-thuong-gap">
+                                <h2 class="post-section-title">Câu hỏi thường gặp</h2>
+                                <div class="faq__list">
+                                    @foreach ($post->faqs as $faq)
+                                        <details class="faq__item" @if ($loop->first) open @endif>
+                                            <summary class="faq__question"><span>{{ $faq->question }}</span><span class="faq__indicator" aria-hidden="true">+</span></summary>
+                                            <div class="faq__answer"><p>{!! nl2br(e($faq->answer)) !!}</p></div>
+                                        </details>
+                                    @endforeach
+                                </div>
+                            </section>
+                        @endif
                         <x-hashtags :tags="$post->tags" class="mt-4" />
 
                         {{-- Khung thông tin liên hệ mặc định ở cuối mọi bài viết, lấy từ Cài đặt website. --}}

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Services\Tables;
 
+use App\Filament\Tables\Columns\PublishedToggle;
 use App\Models\Service;
 use Awcodes\Curator\Components\Tables\CuratorColumn;
 use Filament\Actions\Action;
@@ -21,10 +22,10 @@ final class ServicesTable
         return $table
             ->columns([
                 TextColumn::make('sort_order')->label('Thứ tự')->numeric()->sortable()->width(70),
-                CuratorColumn::make('curatorMedia')->label('Ảnh')->square(),
+                CuratorColumn::make('curatorMedia')->label('Ảnh')->imageSize(48),
                 TextColumn::make('title')->copyable()->copyMessage('Đã sao chép')->label('Dịch vụ')->searchable()->sortable()->wrap(),
                 TextColumn::make('category.name')->copyable()->copyMessage('Đã sao chép')->label('Danh mục')->badge()->toggleable(),
-                TextColumn::make('status')->label('Trạng thái')->badge(),
+                PublishedToggle::make(),
                 ToggleColumn::make('is_featured')->label('Nổi bật'),
                 ToggleColumn::make('is_home')->label('Trang chủ'),
                 TextColumn::make('updated_at')->label('Cập nhật')->dateTime('d/m/Y H:i')->sortable()->toggleable(isToggledHiddenByDefault: true),

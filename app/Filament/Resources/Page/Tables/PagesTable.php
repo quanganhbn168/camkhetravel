@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Page\Tables;
 
+use App\Filament\Tables\Columns\PublishedToggle;
 use App\Models\Page;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
@@ -32,16 +33,10 @@ class PagesTable
                         : (filled($record->slug) ? '/'.$record->slug : '—'))
                     ->copyable()
                     ->copyMessage('Đã sao chép'),
-                TextColumn::make('status')
-                    ->label('Trạng thái')
-                    ->badge()
-                    ->state(fn (Page $record): string => match (true) {
-                        $record->isSystem() => 'Đang hiển thị',
-                        $record->status !== 'published' => 'Bản nháp',
-                        $record->published_at?->isFuture() => 'Hẹn giờ',
-                        default => 'Đang hiển thị',
-                    })
-                    ->color(fn (string $state): string => $state === 'Đang hiển thị' ? 'success' : 'warning'),
+                // Trang hệ thống luôn hiển thị nên công tắc bật sẵn và khóa lại.
+                PublishedToggle::make()
+                    ->state(fn (Page $record): bool => $record->isSystem() || $record->status === 'published')
+                    ->disabled(fn (Page $record): bool => $record->isSystem()),
                 TextColumn::make('seo')
                     ->label('SEO')
                     ->badge()

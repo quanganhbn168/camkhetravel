@@ -22,6 +22,13 @@ const env = {
 
 execFileSync('php', ['tests/e2e/prepare.php'], { env, stdio: 'inherit' });
 
-const server = spawn('php', ['artisan', 'serve', '--no-reload', `--port=${port}`], { env, stdio: 'inherit' });
+// Không dùng `artisan serve`: variables_order mặc định thiếu "E" nên LARAVEL_STORAGE_PATH không tới được request web,
+// máy chủ sẽ đọc ghi vào storage thật.
+const root = process.cwd();
+const server = spawn('php', [
+    '-d', 'variables_order=EGPCS',
+    '-S', `127.0.0.1:${port}`,
+    path.join(root, 'vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php'),
+], { cwd: path.join(root, 'public'), env, stdio: 'inherit' });
 
 server.on('exit', (code) => process.exit(code ?? 0));
