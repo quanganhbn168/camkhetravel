@@ -25,6 +25,7 @@ class Post extends Model
         return [
             'is_featured' => 'boolean',
             'published_at' => 'datetime',
+            'seo_data' => 'array',
         ];
     }
 

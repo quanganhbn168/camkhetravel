@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b8072101a65b9f2c4ccda3593943559e",
+    "content-hash": "432ec7dffc8d92e2a7d284c481fd7613",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -9677,6 +9677,55 @@
             ],
             "time": "2026-04-26T05:33:54+00:00",
             "published-time": "2026-04-26T05:43:38+00:00"
+        },
+        {
+            "name": "webappbacninh/laravel-seo-bridge",
+            "version": "v1.1.0",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:quanganhbn168/laravel-seo-bridge.git",
+                "reference": "cb8ec71d7569a651a65f0ace8fe9a6f664daf947"
+            },
+            "require": {
+                "illuminate/database": "^11.0|^12.0|^13.0",
+                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/routing": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "illuminate/validation": "^11.0|^12.0|^13.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^11.0",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "WebAppBacNinh\\SeoBridge\\SeoBridgeServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "WebAppBacNinh\\SeoBridge\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "WebAppBacNinh\\SeoBridge\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit tests"
+                ]
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Config-driven Draft-First REST API bridge connecting Laravel/Filament websites with SEO Factory.",
+            "time": "2026-12-17T02:18:09+00:00"
         }
     ],
     "packages-dev": [
